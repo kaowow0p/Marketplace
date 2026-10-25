@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+option csharp_namespace = "Marketplace.Contracts.Grpc.Catalog";
+
+package catalog.v1;
+
+service CatalogGrpc {
+  rpc GetProducts (GetProductsRequest) returns (GetProductsReply);
+}
+
+message GetProductsRequest {
+  repeated string product_ids = 1;
+}
+
+message ProductInfo {
+  string product_id = 1;
+  string name = 2;
+  // Decimal price as string to avoid floating point ("199.90").
+  string price = 3;
+  bool is_active = 4;
+}
+
+message GetProductsReply {
+  // Unknown ids are simply missing from the list.
+  repeated ProductInfo products = 1;
+}

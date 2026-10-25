@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/building-blocks/">
+    <Project Path="building-blocks/Marketplace.BuildingBlocks.Tests/Marketplace.BuildingBlocks.Tests.csproj" />
+    <Project Path="building-blocks/Marketplace.BuildingBlocks/Marketplace.BuildingBlocks.csproj" />
+    <Project Path="building-blocks/Marketplace.Contracts/Marketplace.Contracts.csproj" />
+  </Folder>
+</Solution>

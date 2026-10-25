@@ -5,7 +5,7 @@ Honest list of what is done and what is not.
 | Stage | Status | Notes |
 |---|---|---|
 | 0. Architecture | done | `docs/ARCHITECTURE.md`, `DECISIONS.md` |
-| 1. Skeleton, building blocks, compose | not started | |
+| 1. Skeleton, building blocks, compose | code done, not verified | Builds, 7 unit tests green. NOT verified: `docker compose up` smoke check, 4 outbox/inbox integration tests (Testcontainers), MinIO image tag — Docker is not installed. |
 | 2. Identity | not started | |
 | 3. Catalog | not started | |
 | 4. Inventory | not started | |

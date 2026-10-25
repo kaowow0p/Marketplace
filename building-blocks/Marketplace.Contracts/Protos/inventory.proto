@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+option csharp_namespace = "Marketplace.Contracts.Grpc.Inventory";
+
+package inventory.v1;
+
+// Called by the Orders saga. All methods are idempotent by order_id.
+service InventoryGrpc {
+  rpc Reserve (ReserveRequest) returns (ReserveReply);
+  rpc Commit (OrderRef) returns (CommitReply);
+  rpc Release (OrderRef) returns (ReleaseReply);
+}
+
+message ReserveItem {
+  string product_id = 1;
+  int32 quantity = 2;
+}
+
+message ReserveRequest {
+  string order_id = 1;
+  repeated ReserveItem items = 2;
+}
+
+enum ReserveStatus {
+  RESERVE_STATUS_UNSPECIFIED = 0;
+  RESERVE_STATUS_RESERVED = 1;
+  RESERVE_STATUS_OUT_OF_STOCK = 2;
+  RESERVE_STATUS_UNKNOWN_PRODUCT = 3;
+}
+
+message ReserveReply {
+  ReserveStatus status = 1;
+  // Unix time in milliseconds; set when status is RESERVED.
+  int64 expires_at_unix_ms = 2;
+}
+
+message OrderRef {
+  string order_id = 1;
+}
+
+enum CommitStatus {
+  COMMIT_STATUS_UNSPECIFIED = 0;
+  COMMIT_STATUS_COMMITTED = 1;
+  // Reservation expired or was released and stock could not be re-acquired.
+  COMMIT_STATUS_FAILED = 2;
+  COMMIT_STATUS_NOT_FOUND = 3;
+}
+
+message CommitReply {
+  CommitStatus status = 1;
+}
+
+enum ReleaseStatus {
+  RELEASE_STATUS_UNSPECIFIED = 0;
+  RELEASE_STATUS_RELEASED = 1;
+  RELEASE_STATUS_NOT_FOUND = 2;
+  // Already committed: cannot be released.
+  RELEASE_STATUS_ALREADY_COMMITTED = 3;
+}
+
+message ReleaseReply {
+  ReleaseStatus status = 1;
+}

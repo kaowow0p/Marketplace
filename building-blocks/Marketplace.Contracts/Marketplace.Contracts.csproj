@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Integration events shared between services. .proto files live here too;
+       each service compiles them as server or client (see its csproj). -->
+  <ItemGroup>
+    <None Include="Protos\*.proto" />
+  </ItemGroup>
+</Project>
