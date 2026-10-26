@@ -3,5 +3,11 @@
     <Project Path="building-blocks/Marketplace.BuildingBlocks.Tests/Marketplace.BuildingBlocks.Tests.csproj" />
     <Project Path="building-blocks/Marketplace.BuildingBlocks/Marketplace.BuildingBlocks.csproj" />
     <Project Path="building-blocks/Marketplace.Contracts/Marketplace.Contracts.csproj" />
+    <Project Path="building-blocks/Marketplace.Testing/Marketplace.Testing.csproj" />
+  </Folder>
+  <Folder Name="/services/" />
+  <Folder Name="/services/identity/">
+    <Project Path="services/identity/Identity.Api/Identity.Api.csproj" />
+    <Project Path="services/identity/Identity.Tests/Identity.Tests.csproj" />
   </Folder>
 </Solution>

@@ -59,3 +59,12 @@ Short architecture decision log. Format: decision — why — trade-off.
     bucket itself and checks MinIO in `/health/ready`.
 20. **OTel Collector exporters `otlp_grpc` / `otlp_http`** — the old `otlp` /
     `otlphttp` names are deprecated in collector 0.16x.
+21. **Dockerfiles: build context = repo root, NuGet BuildKit cache mount** —
+    services reference `building-blocks/`; the shared `id=nuget` cache makes
+    restores fast across all service images.
+22. **`GSS Encryption Mode=Disable` in container connection strings** — the
+    ASP.NET runtime image has no Kerberos library; Npgsql would log a
+    `libgssapi_krb5` error on every connect otherwise.
+23. **Shared `Marketplace.Testing` library** — `ServiceFactory<TProgram>`
+    (WebApplicationFactory + PostgreSQL Testcontainer + fake Kafka producer) and
+    `TestTokens` so every service's integration tests look the same.

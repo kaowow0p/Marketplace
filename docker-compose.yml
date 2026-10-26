@@ -135,6 +135,17 @@ services:
     ports: ["3000:3000"]
     depends_on: [prometheus, loki, jaeger]
 
+  # ---------- services ----------
+  identity:
+    build: { context: ., dockerfile: services/identity/Dockerfile }
+    environment:
+      <<: *service-env
+      ConnectionStrings__Postgres: Host=postgres;Database=identity;Username=marketplace;Password=marketplace;GSS Encryption Mode=Disable
+    ports: ["5001:8080"]
+    depends_on:
+      postgres: { condition: service_healthy }
+      kafka: { condition: service_healthy }
+
 volumes:
   postgres-data:
   es-data:

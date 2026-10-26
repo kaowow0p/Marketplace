@@ -6,7 +6,7 @@ Honest list of what is done and what is not.
 |---|---|---|
 | 0. Architecture | done | `docs/ARCHITECTURE.md`, `DECISIONS.md` |
 | 1. Skeleton, building blocks, compose | done | 11 tests green (7 unit, 4 Testcontainers outbox/inbox). `docker compose up` smoke-checked: all infra healthy, 6 databases and 3 topics created. |
-| 2. Identity | not started | |
+| 2. Identity | done | 17 tests green (3 unit, 14 integration). Compose smoke: register/login/me/admin login, `UserRegistered` in Kafka, traces in Jaeger, metrics in Prometheus, logs with CorrelationId + trace_id in Loki. |
 | 3. Catalog | not started | |
 | 4. Inventory | not started | |
 | 5. Orders + Cart | not started | |
@@ -22,4 +22,4 @@ Honest list of what is done and what is not.
 
 ## Environment notes
 
-- Docker Desktop 29.9.2 is installed (2026-10-26). Its disk image is on C:, which has little free space; images take ~6.3 GB.
+- Docker Desktop 29.9.2 (2026-10-26). Images take ~8 GB. First `dotnet restore` inside Docker took 22 min once (slow NuGet at that moment); Dockerfiles use a shared BuildKit NuGet cache mount, a cold build now takes ~3.5 min.
