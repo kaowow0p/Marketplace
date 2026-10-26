@@ -5,7 +5,7 @@ Honest list of what is done and what is not.
 | Stage | Status | Notes |
 |---|---|---|
 | 0. Architecture | done | `docs/ARCHITECTURE.md`, `DECISIONS.md` |
-| 1. Skeleton, building blocks, compose | code done, not verified | Builds, 7 unit tests green. NOT verified: `docker compose up` smoke check, 4 outbox/inbox integration tests (Testcontainers), MinIO image tag — Docker is not installed. |
+| 1. Skeleton, building blocks, compose | done | 11 tests green (7 unit, 4 Testcontainers outbox/inbox). `docker compose up` smoke-checked: all infra healthy, 6 databases and 3 topics created. |
 | 2. Identity | not started | |
 | 3. Catalog | not started | |
 | 4. Inventory | not started | |
@@ -22,5 +22,4 @@ Honest list of what is done and what is not.
 
 ## Environment notes
 
-- Docker is not installed on the development machine yet (2026-10-25), so
-  `docker compose` smoke checks and Testcontainers tests cannot run until it is.
+- Docker Desktop 29.9.2 is installed (2026-10-26). Its disk image is on C:, which has little free space; images take ~6.3 GB.

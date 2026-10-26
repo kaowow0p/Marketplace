@@ -53,3 +53,9 @@ Short architecture decision log. Format: decision — why — trade-off.
     PostgreSQL/Redis/Kafka; unit tests for pure logic.
 18. **Central Package Management** (`Directory.Packages.props`) — one place for
     package versions.
+19. **MinIO image from `cgr.dev/chainguard/minio` (pinned by digest)** —
+    official `minio/minio` images are no longer on Docker Hub/Quay. The image is
+    distroless (no shell), so there is no compose healthcheck; Catalog creates its
+    bucket itself and checks MinIO in `/health/ready`.
+20. **OTel Collector exporters `otlp_grpc` / `otlp_http`** — the old `otlp` /
+    `otlphttp` names are deprecated in collector 0.16x.
