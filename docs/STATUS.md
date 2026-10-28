@@ -7,7 +7,7 @@ Honest list of what is done and what is not.
 | 0. Architecture | done | `docs/ARCHITECTURE.md`, `DECISIONS.md` |
 | 1. Skeleton, building blocks, compose | done | 11 tests green (7 unit, 4 Testcontainers outbox/inbox). `docker compose up` smoke-checked: all infra healthy, 6 databases and 3 topics created. |
 | 2. Identity | done | 17 tests green (3 unit, 14 integration). Compose smoke: register/login/me/admin login, `UserRegistered` in Kafka, traces in Jaeger, metrics in Prometheus, logs with CorrelationId + trace_id in Loki. |
-| 3. Catalog | not started | |
+| 3. Catalog | done | 12 tests green (integration: PostgreSQL + Redis + MinIO containers). Compose smoke: admin create, Redis cache key, image upload/download via MinIO, `ProductCreated` in Kafka, health Healthy. Not done: Redis tracing instrumentation, gRPC smoke from host (covered by test only). |
 | 4. Inventory | not started | |
 | 5. Orders + Cart | not started | |
 | 6. Payments | not started | |

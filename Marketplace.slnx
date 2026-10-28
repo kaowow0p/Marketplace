@@ -6,6 +6,10 @@
     <Project Path="building-blocks/Marketplace.Testing/Marketplace.Testing.csproj" />
   </Folder>
   <Folder Name="/services/" />
+  <Folder Name="/services/catalog/">
+    <Project Path="services/catalog/Catalog.Api/Catalog.Api.csproj" />
+    <Project Path="services/catalog/Catalog.Tests/Catalog.Tests.csproj" />
+  </Folder>
   <Folder Name="/services/identity/">
     <Project Path="services/identity/Identity.Api/Identity.Api.csproj" />
     <Project Path="services/identity/Identity.Tests/Identity.Tests.csproj" />

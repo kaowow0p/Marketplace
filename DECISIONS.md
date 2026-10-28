@@ -68,3 +68,14 @@ Short architecture decision log. Format: decision — why — trade-off.
 23. **Shared `Marketplace.Testing` library** — `ServiceFactory<TProgram>`
     (WebApplicationFactory + PostgreSQL Testcontainer + fake Kafka producer) and
     `TestTokens` so every service's integration tests look the same.
+24. **Product images are served through Catalog** (`GET /api/products/{id}/image`),
+    bucket stays private — no bucket policy or presigned URLs to manage. Each
+    upload gets a new object key, so a stale image is never served.
+    Trade-off: image bytes pass through the service (fine for ≤5 MB demo images;
+    production would use presigned URLs or a CDN).
+25. **Product `Version` is both the event version and the EF concurrency token** —
+    one number protects concurrent admin edits and lets Search drop stale events.
+26. **Redis optional in Catalog** — every Redis error is a cache miss (logged,
+    counted in `marketplace.cache.requests{result="error"}`); health shows Degraded.
+27. **BuildKit NuGet cache mount uses `sharing=locked`** — parallel image builds
+    corrupted a shared cache without it.
